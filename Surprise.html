@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Message</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Dancing Script', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 60px;
+    overflow: hidden;
+    background-color: #000;
+    background-image:
+      linear-gradient(45deg, #FFD700 1px, transparent 1px),
+      linear-gradient(-45deg, #FFD700 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: #FFD700;
+  }
+
+  .heart {
+    position: fixed;
+    opacity: 0.85;
+    z-index: 1;
+    animation: floatUp linear forwards;
+    transform-origin: center center;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) scale(0.6); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateY(-50vh) scale(1.8); opacity: 0; }
+  }
+
+  #card {
+    position: relative;
+    z-index: 5;
+    background: rgba(0,0,0,0.85);
+    padding: 60px;
+    width: 95%;
+    max-width: 600px;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255,215,0,0.2);
+    text-align: center;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,215,0,0.1);
+    animation: glowCard 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowCard {
+    0% { box-shadow: 0 0 25px rgba(255,215,0,0.2); }
+    100% { box-shadow: 0 0 35px rgba(255,215,0,0.5); }
+  }
+
+  #text {
+    font-size: 36px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    color: #FFD700;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .final-love {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #FFD700;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.2;
+    animation: floatText 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatText {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+
+  .final-love .heart {
+    color: #FF0000;
+    display: inline-block;
+    margin-left: 10px;
+    position: relative;
+    top: 8px;
+    animation: pulseHeart 1s infinite alternate;
+  }
+
+  @keyframes pulseHeart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 22px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #FFD700, #FFC200, #FFB000);
+    cursor: pointer;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    color: black;
+    box-shadow: 0 0 15px rgba(255,215,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background: linear-gradient(45deg, #FFE066, #FFD700, #FFC200);
+  }
+</style>
+</head>
+<body>
+
+<script>
+const floatingHearts = ["💛","❤️","🧡","💖","💗","💓","💘","💝"];
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (18 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+  heart.innerHTML = floatingHearts[Math.floor(Math.random() * floatingHearts.length)];
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 12000);
+}
+setInterval(createHeart, 350);
+</script>
+
+<div id="card">
+  <div id="startScreen">
+    <p style="font-size:36px; margin-bottom:20px;">Welcome ✨</p>
+    <p>Press Start to see your special message 💛</p>
+    <br><br>
+    <button onclick="startGame()">Start</button>
+  </div>
+
+  <div id="gameScreen" style="display:none;">
+    <div id="text">Tap to begin ✨</div>
+    <button id="btn" onclick="next()">Continue</button>
+  </div>
+</div>
+
+<script>
+let step = 0;
+let currentLines = [];
+let usedLines = [];
+
+const linesPool = [
+  "Take a deep 💛 breath… you deserve this moment 🌟",
+  "I see how hard you ❤️ push even when it’s tough 💖",
+  "You light up spaces without 🧡 even trying ✨",
+  "You carry more strength than you 💪 realize 💓",
+  "Every small victory 💗 matters 🌸",
+  "Your warmth 💖 touches hearts quietly 🌈",
+  "It’s okay to pause and just be 🕊️",
+  "Your feelings 💛 are valid, always 🤗",
+  "I notice all 💜 that you do 💖",
+  "And I want you to feel celebrated 💝 today 🎉",
+  "Keep shining 💛, keep believing 🌟",
+  "You are loved 💖, endlessly 💗",
+  "Remember this 💓 every day 🌸",
+  "Not alone 💜, never alone 🫂",
+  "You inspire 💛 everyone around you 💖",
+  "Moments of joy 💗 make life brighter 🌟",
+  "Your smile 💛 lights up the room 💖",
+  "Believe in yourself 💜 and your dreams 💛",
+  "Every challenge 💖 shows your courage 💗",
+  "You deserve love 💛 and happiness 💝",
+  "Your heart 💓 radiates light 💛",
+  "Small steps 💗 create big change 🌟",
+  "You bring joy 💖 everywhere 💛",
+  "Stay hopeful 💜 and strong 💗",
+  "Your laughter 💖 is contagious 🌸",
+  "Dream big 💛, shine bright 💖",
+  "You make the world 💗 a better place 💓",
+  "Every day 💛 holds a new chance 💖",
+  "You are amazing 💗 just as you are 💛",
+  "Spread kindness 💖 and love 💛"
+];
+
+function shuffle(array) {
+  let a = array.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickLines() {
+  let availableLines = linesPool.filter(line => !usedLines.includes(line));
+  if (availableLines.length < 25) { 
+    usedLines = [];
+    availableLines = linesPool.slice();
+  }
+  const shuffled = shuffle(availableLines);
+  const picked = shuffled.slice(0, 25);
+  usedLines.push(...picked);
+  return picked;
+}
+
+function startGame() {
+  currentLines = pickLines();
+  step = 0;
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('gameScreen').style.display = 'block';
+  document.getElementById('text').innerHTML = "Tap to begin ✨";
+  const btn = document.getElementById('btn');
+  btn.innerText = "Continue";
+  btn.onclick = next;
+}
+
+function next() {
+  const btn = document.getElementById("btn");
+  const t = document.getElementById("text");
+  if(step < currentLines.length) {
+    const heartEmojis = ["💛","❤️","🧡","💖","💗","💓","💘","💝"];
+    const line = currentLines[step].replace(/💛|❤️|🧡|💖|💗|💓|💘|💝/g, ()=> heartEmojis[Math.floor(Math.random()*heartEmojis.length)]);
+    t.innerHTML = line;
+    step++;
+  } else {
+    t.innerHTML = `<div class="final-love">Love you Putti <span class="heart">❤️</span></div>`;
+    btn.innerText = "Again";
+    btn.onclick = () => startGame();
+  }
+}
+</script>
+
+</body>
+</html>
